@@ -1,0 +1,220 @@
+from pathlib import Path
+
+html = r'''<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Pétale Studio — planners imprimables et papeterie digitale pour organiser ses journées avec douceur.">
+<title>Pétale Studio — Organise tes journées avec douceur</title>
+<style>
+:root{
+  --rose:#d9aeb4;--rose-dark:#ad7883;--cream:#fff9f2;--beige:#f5ebdd;
+  --taupe:#b99a8b;--brown:#765c56;--ink:#574641;--white:#fffefd;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.6}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.wrap{width:min(1100px,calc(100% - 40px));margin:auto}
+header{position:sticky;top:0;z-index:5;background:rgba(255,249,242,.94);backdrop-filter:blur(12px);border-bottom:1px solid #eadbd2}
+.nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-family:Georgia,serif;font-size:1.55rem;letter-spacing:.04em;color:var(--rose-dark)}
+.navlinks{display:flex;gap:26px;font-size:.92rem}
+.navlinks a:hover{color:var(--rose-dark)}
+.menu{display:none;border:1px solid #e6d5cd;background:var(--white);border-radius:30px;padding:8px 13px;color:var(--brown)}
+.hero{padding:76px 0 64px;display:grid;grid-template-columns:1.02fr .98fr;gap:42px;align-items:center}
+.eyebrow{text-transform:uppercase;letter-spacing:.19em;font-size:.72rem;color:var(--rose-dark);font-weight:bold}
+h1,h2,h3{font-family:Georgia,'Times New Roman',serif;font-weight:normal;line-height:1.12}
+h1{font-size:clamp(2.8rem,6vw,5rem);margin:16px 0;color:var(--brown)}
+h1 em{color:var(--rose-dark);font-weight:normal}
+.lead{font-size:1.08rem;max-width:470px;color:#806c64}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:27px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 22px;border-radius:30px;border:1px solid var(--rose-dark);background:var(--rose-dark);color:white;font-weight:bold;transition:.2s}
+.btn:hover{transform:translateY(-2px);background:#98636e}
+.btn.secondary{background:transparent;color:var(--brown);border-color:#d8c2b8}
+.hero-art{min-height:420px;border-radius:48% 48% 24px 24px;background:linear-gradient(145deg,#f3dfe0,#f8eee3 60%,#ead8c8);position:relative;display:grid;place-items:center;overflow:hidden}
+.hero-art:before,.hero-art:after{content:"";position:absolute;border:1px solid rgba(173,120,131,.32);border-radius:50%;width:310px;height:310px}
+.hero-art:after{width:390px;height:390px}
+.paper{position:relative;z-index:1;background:#fffdfa;width:58%;min-height:300px;padding:30px 25px;box-shadow:0 18px 50px #765c5624;transform:rotate(-4deg);border:1px solid #eee3d9}
+.paper small{letter-spacing:.16em;color:var(--rose-dark);font-size:.62rem}
+.paper h2{font-size:2rem;color:var(--brown);margin:15px 0 5px}
+.paper p{font-family:Georgia,serif;color:#a27f78;font-style:italic}
+.paper-line{height:1px;background:#eadbd2;margin:16px 0}
+.paper-row{display:flex;gap:9px;align-items:center;margin:12px 0;font-size:.75rem;color:#8b756c}
+.check{width:12px;height:12px;border:1px solid var(--rose);display:inline-block}
+.flower{position:absolute;font-size:2.4rem;color:#fff8f1;z-index:2}
+.flower.one{top:12%;right:14%}.flower.two{bottom:12%;left:13%;font-size:1.7rem}
+section{padding:68px 0}
+.section-head{text-align:center;max-width:620px;margin:0 auto 34px}
+.section-head h2{font-size:clamp(2rem,4vw,3rem);margin:10px 0;color:var(--brown)}
+.section-head p{color:#8a756d;margin:0}
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:var(--white);border:1px solid #eee2d9;border-radius:18px;overflow:hidden;box-shadow:0 8px 24px #765c560b}
+.product-art{height:205px;background:linear-gradient(135deg,#f4dfe1,#f8eee4);display:grid;place-items:center;padding:22px}
+.mini-page{width:65%;height:100%;background:#fffdfa;box-shadow:0 8px 25px #765c5620;padding:18px 15px;transform:rotate(-3deg);text-align:center}
+.mini-page .mini-title{font:1.2rem Georgia,serif;color:var(--rose-dark);margin:6px 0 10px}
+.mini-lines{height:7px;border-bottom:1px solid #eadbd2;margin:10px 0}
+.mini-boxes{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:13px}
+.mini-boxes span{height:35px;border:1px solid #eadbd2;background:#fffaf6}
+.card-body{padding:22px}
+.card h3{font-size:1.55rem;margin:0 0 8px}
+.card p{color:#88756d;font-size:.92rem;min-height:70px;margin:0 0 16px}
+.price-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.price{font-family:Georgia,serif;font-size:1.45rem;color:var(--rose-dark)}
+.tag{font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:#9a7b72;background:var(--beige);padding:5px 9px;border-radius:20px}
+.bundle{background:var(--beige);border-radius:24px;padding:42px;display:grid;grid-template-columns:1fr auto;gap:25px;align-items:center}
+.bundle h2{font-size:2.3rem;margin:7px 0;color:var(--brown)}
+.bundle p{color:#806c64;max-width:610px}
+.bundle-price{font:2.5rem Georgia,serif;color:var(--rose-dark);white-space:nowrap}
+.about{display:grid;grid-template-columns:.8fr 1.2fr;gap:45px;align-items:center}
+.about-mark{background:#f1dfe0;border-radius:50%;aspect-ratio:1;display:grid;place-items:center;color:var(--rose-dark);font:clamp(2.5rem,5vw,4.5rem) Georgia,serif;text-align:center;padding:25px}
+.about h2{font-size:2.5rem;margin:0 0 14px}
+.about p{color:#806c64}
+.note{background:#fffdfa;border:1px solid #eadbd2;border-radius:16px;padding:18px 20px;font-size:.88rem;color:#806c64}
+footer{padding:35px 0;border-top:1px solid #eadbd2;text-align:center;color:#907c74;font-size:.85rem}
+footer .logo{display:block;margin-bottom:8px}
+.disclaimer{font-size:.78rem;color:#927f77;margin-top:14px}
+@media(max-width:760px){
+ .navlinks{display:none;position:absolute;top:71px;left:0;right:0;background:var(--cream);padding:18px 22px;border-bottom:1px solid #eadbd2;flex-direction:column;gap:14px}
+ .navlinks.open{display:flex}.menu{display:block}
+ .hero{grid-template-columns:1fr;padding:48px 0}.hero-art{min-height:350px}
+ .products{grid-template-columns:1fr}.product-art{height:220px}
+ .bundle{grid-template-columns:1fr;padding:30px}.bundle-price{font-size:2rem}
+ .about{grid-template-columns:1fr}.about-mark{max-width:260px;margin:auto}
+ section{padding:50px 0}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#accueil">Pétale Studio</a>
+    <button class="menu" id="menuBtn" aria-expanded="false" aria-controls="navlinks">Menu</button>
+    <nav class="navlinks" id="navlinks">
+      <a href="#boutique">La boutique</a>
+      <a href="#bundle">Le pack</a>
+      <a href="#apropos">À propos</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="wrap hero" id="accueil">
+  <div>
+    <div class="eyebrow">Digital paper goods · Made with care</div>
+    <h1>Une semaine plus douce, <em>à ton rythme.</em></h1>
+    <p class="lead">Des planners imprimables pour poser tes idées, organiser tes journées et faire un peu de place à ce qui compte.</p>
+    <div class="actions">
+      <a class="btn" href="#boutique">Découvrir les planners</a>
+      <a class="btn secondary" href="#apropos">Notre univers</a>
+    </div>
+  </div>
+  <div class="hero-art" aria-label="Aperçu décoratif d'un planner rose et beige">
+    <span class="flower one">✿</span><span class="flower two">✧</span>
+    <div class="paper">
+      <small>PÉTALE STUDIO</small>
+      <h2>My Weekly<br>Reset</h2>
+      <p>Mon organisation tout en douceur</p>
+      <div class="paper-line"></div>
+      <div class="paper-row"><i class="check"></i> Mes priorités</div>
+      <div class="paper-row"><i class="check"></i> Mes petites victoires</div>
+      <div class="paper-row"><i class="check"></i> Un moment pour moi</div>
+      <div class="paper-line"></div>
+      <small>GROW GENTLY, BLOOM BEAUTIFULLY</small>
+    </div>
+  </div>
+</section>
+
+<section id="boutique">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">La petite boutique</div>
+      <h2>De jolies pages pour mieux s'organiser</h2>
+      <p>Des outils simples, doux et pratiques à imprimer chez toi.</p>
+    </div>
+    <div class="products">
+      <article class="card">
+        <div class="product-art"><div class="mini-page"><div class="eyebrow">PÉTALE STUDIO</div><div class="mini-title">My Weekly<br>Reset</div><div class="mini-lines"></div><div class="mini-boxes"><span></span><span></span><span></span><span></span></div></div></div>
+        <div class="card-body">
+          <span class="tag">5 pages · FR / EN</span>
+          <h3>My Weekly Reset</h3>
+          <p>Planning de la semaine, objectifs, habitudes, to-do list et bilan hebdomadaire.</p>
+          <div class="price-row"><span class="price">3,90 €</span><span class="tag">PDF A4</span></div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="product-art"><div class="mini-page"><div class="eyebrow">STUDY EDITION</div><div class="mini-title">Study<br>With Me</div><div class="mini-lines"></div><div class="mini-boxes"><span></span><span></span><span></span><span></span></div></div></div>
+        <div class="card-body">
+          <span class="tag">Organisation scolaire</span>
+          <h3>Study With Me</h3>
+          <p>Des pages pour suivre tes devoirs, planifier tes révisions et noter tes objectifs.</p>
+          <div class="price-row"><span class="price">4,90 €</span><span class="tag">À venir</span></div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="product-art"><div class="mini-page"><div class="eyebrow">SLOW MOMENTS</div><div class="mini-title">Soft Life<br>Planner</div><div class="mini-lines"></div><div class="mini-boxes"><span></span><span></span><span></span><span></span></div></div></div>
+        <div class="card-body">
+          <span class="tag">Bien-être & organisation</span>
+          <h3>Soft Life Planner</h3>
+          <p>Un espace pour tes habitudes, tes envies, tes objectifs et tes petits moments à toi.</p>
+          <div class="price-row"><span class="price">5,90 €</span><span class="tag">À venir</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="bundle">
+  <div class="wrap">
+    <div class="bundle">
+      <div>
+        <div class="eyebrow">Le joli coffret digital</div>
+        <h2>The Everything Bundle</h2>
+        <p>Les trois planners réunis dans un pack pour accompagner ta semaine, tes études et tes projets personnels.</p>
+        <span class="tag">Pré-lancement · Contenu en préparation</span>
+      </div>
+      <div><div class="bundle-price">9,90 €</div><span class="tag">Prix envisagé</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="apropos">
+  <div class="wrap about">
+    <div class="about-mark">Pétale<br>Studio ♡</div>
+    <div>
+      <div class="eyebrow">Notre petite philosophie</div>
+      <h2>Grandir doucement, fleurir à sa façon.</h2>
+      <p>Pétale Studio imagine de la papeterie digitale aux couleurs douces, pour rendre l'organisation plus agréable et laisser de la place à ses envies.</p>
+      <p>Des pages pensées avec soin, à remplir à ton rythme, semaine après semaine.</p>
+      <div class="note"><strong>Une petite note :</strong> cette vitrine présente les produits et leurs prix envisagés. Les commandes et paiements ne sont pas encore activés.</div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="logo">Pétale Studio</span>
+    <div>Organise tes journées avec douceur.</div>
+    <div class="disclaimer">© 2026 Pétale Studio · Maquette de boutique — aucun paiement ni collecte de données.</div>
+  </div>
+</footer>
+<script>
+const menuBtn=document.getElementById('menuBtn');
+const nav=document.getElementById('navlinks');
+menuBtn.addEventListener('click',()=>{
+  const open=nav.classList.toggle('open');
+  menuBtn.setAttribute('aria-expanded',String(open));
+});
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
+  nav.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');
+}));
+</script>
+</body>
+</html>'''
+
+path = Path("/mnt/data/petale_studio_site.html")
+path.write_text(html, encoding="utf-8")
+print(f"Site créé : {path.name}")
