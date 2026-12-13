@@ -5,29 +5,43 @@
 
 ## 🌷 À propos
 
-Bienvenue chez Pétale Studio !
-
-Une boutique de papeterie digitale inspirée par le rose poudré, le beige et l'esthétique Pinterest.
-
-Nous proposons des planners numériques et imprimables pour organiser ton quotidien avec douceur.
+Pétale Studio est une boutique de papeterie digitale
+inspirée par le rose poudré, le beige et Pinterest.
 
 ## 🛍️ Nos produits
 
-| Produit | Prix |
-|---|---:|
-| My Weekly Reset | 3,90 € |
-| Study With Me | 4,90 € |
-| Soft Life Planner | 5,90 € |
-| The Everything Bundle | 9,90 € |
+### 1. My Weekly Planner — 3,90 €
+- Planning hebdomadaire
+- Objectifs de la semaine
+- To-do list
+- Suivi des habitudes
+
+### 2. Study Notes — 4,90 €
+- Fiches de révision
+- Fiches de mémorisation
+- Résumés de cours
+- Fiches de vocabulaire
+
+### 3. My Budget Planner — 4,90 €
+- Suivi des dépenses
+- Budget mensuel
+- Suivi de l'épargne
+- Liste des achats
+
+### 4. The Everything Bundle — 9,90 €
+Contient :
+- My Weekly Planner
+- Study Notes
+- My Budget Planner
 
 ## 🎨 Identité visuelle
 
-- Rose poudré : `#D9AEB4`
-- Beige : `#F5EBDD`
-- Crème : `#FFF9F2`
-- Marron : `#765C56`
+- Rose poudré : #D9AEB4
+- Beige : #F5EBDD
+- Crème : #FFF9F2
+- Marron : #765C56
 
-## 📁 Technologies
+## 💻 Technologies
 
 - HTML5
 - CSS3
@@ -36,13 +50,7 @@ Nous proposons des planners numériques et imprimables pour organiser ton quotid
 
 ## 🌐 Site web
 
-Site vitrine créé en HTML, CSS et JavaScript.
-
-## 🚀 Installation
-
-1. Télécharger le projet.
-2. Ouvrir le fichier `index.html`.
-3. Lancer le fichier dans un navigateur.
+Boutique digitale de planners et fiches imprimables.
 
 ## 💗 Notre slogan
 
